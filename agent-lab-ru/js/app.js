@@ -727,6 +727,17 @@
     $("#validate-button").addEventListener("click", () => validationReport(window.AgentLabValidation.validate(scenario, state)));
     $("#run-button").addEventListener("click", startSimulation);
     elements["teacher-toggle"].addEventListener("change", () => {
+      if (elements["teacher-toggle"].checked) {
+        const code = prompt("Введите код доступа для режима преподавателя:");
+        if (code !== "jcwk") {
+          state.teacherMode = false;
+          elements["teacher-toggle"].checked = false;
+          showToast("Неверный код доступа.", "warning");
+          renderMission();
+          saveState();
+          return;
+        }
+      }
       state.teacherMode = elements["teacher-toggle"].checked;
       renderMission();
       saveState();
